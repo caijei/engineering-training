@@ -1,0 +1,9 @@
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/freetype.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/package.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/package_source.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/edit_cache.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/list_install_components.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/install.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/install/local.dir
+/mnt/c/Users/贺小双/Downloads/lvgl_linux_8.3/lv_port_linux-release-v8.3/freetype-2.13.2/build-aarch64/CMakeFiles/install/strip.dir
