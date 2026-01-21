@@ -21,7 +21,8 @@ MAINSRC = ./main.c \
 		  ./Video/User_Lvgl_Video_Mode_Gui.c \
           ./Video/User_Video_Mode.c \
 		  ./mode/User_Lvgl_Dashboard.c \
-		  ./mode/Stopwatch_Mode.c
+		  ./mode/Stopwatch_Mode.c \
+		  ./mode/Settings_Mode.c
 
 
 include $(LVGL_DIR)/lvgl/lvgl.mk

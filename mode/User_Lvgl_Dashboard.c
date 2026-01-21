@@ -4,6 +4,7 @@
 #include "../mode/Car_Dashboard.h"
 #include "../mode/img_photo.h"
 #include "../mode/Stopwatch_Mode.h"
+#include "../mode/Settings_Mode.h"
 #include <time.h>
 #include <stdio.h>
 
@@ -54,6 +55,13 @@ static void Stopwatch_App_Click_Handler(lv_event_t * e)
 {
     lv_style_t * incoming_style = (lv_style_t *)lv_event_get_user_data(e);
     Stopwatch_Mode_Gui(incoming_style);
+}
+
+// 设置点击回调
+static void Settings_App_Click_Handler(lv_event_t * e)
+{
+    lv_style_t * incoming_style = (lv_style_t *)lv_event_get_user_data(e);
+    Settings_Mode_Gui(incoming_style);
 }
 
 static void create_app_btn(lv_obj_t * parent, const char * icon_symbol, const char * text, lv_color_t color,
@@ -155,7 +163,7 @@ void Create_Dashboard_Gui(lv_style_t * font_style)
                    font_style);
 
     // 4. 设置
-    create_app_btn(panel_right, LV_SYMBOL_SETTINGS, "设置", lv_palette_main(LV_PALETTE_PURPLE), NULL, font_style);
+    create_app_btn(panel_right, LV_SYMBOL_SETTINGS, "设置", lv_palette_main(LV_PALETTE_PURPLE),Settings_App_Click_Handler, font_style);
 
     // 5.秒表 (使用 EYE_OPEN 宏，需全大写)
     create_app_btn(panel_right, LV_SYMBOL_EYE_OPEN, "秒表", lv_palette_main(LV_PALETTE_INDIGO),Stopwatch_App_Click_Handler, font_style);
