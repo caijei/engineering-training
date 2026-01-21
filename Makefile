@@ -19,7 +19,10 @@ MAINSRC = ./main.c \
 		  ./mode/Music_Mode.c	\
 		  ./mode/LVGL_Music_Gui.c \
 		  ./Video/User_Lvgl_Video_Mode_Gui.c \
-          ./Video/User_Video_Mode.c
+          ./Video/User_Video_Mode.c \
+		  ./mode/User_Lvgl_Dashboard.c \
+		  ./mode/Stopwatch_Mode.c
+
 
 include $(LVGL_DIR)/lvgl/lvgl.mk
 include $(LVGL_DIR)/lv_drivers/lv_drivers.mk

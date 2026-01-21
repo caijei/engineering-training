@@ -1,129 +1,71 @@
 #include "User_Video_Mode.h"
 
-#define  VIDEO_PATH_NUM 3
+// 视频文件列表 (确保文件名和路径正确)
+#define VIDEO_COUNT 3
+char * Video_Path[VIDEO_COUNT] = {"1.avi", "2.avi", "3.avi"};
+int Video_Flag                 = 0;
 
-//视频地址存放字符指针
-char * Video_Path[] = {"1.avi", "2.avi", "3.avi"};
-//视频指针数组下标
-int Video_Flag = 0;
-
-void Play_Video_Mode(char *LCD_path, 
-                     int disp_width,    
-                     int disp_height, 
-                     int disp_x, 
-                     int disp_y,
-                     float volume,
-                     int Start_S)
+/*
+ * 核心播放函数
+ * LCD_path: DRM设备路径 (通常是 /dev/dri/card0)
+ * disp_w, disp_h: 视频显示的宽度和高度
+ * disp_x, disp_y: 视频显示的起始坐标(左上角)
+ */
+void Play_Video_Mode(char * LCD_path, int disp_w, int disp_h, int disp_x, int disp_y, float volume)
 {
-    //1、申请指令缓冲区
-    char Video_Buf[1024];
-    //2、指令拼接
-    snprintf(Video_Buf, sizeof(Video_Buf), "gst-play-1.0\
-                                 --videosink\
-                                \"force-aspect-ratio=false\
-                                ! \
-                                \"video/x-raw\
-                                ,width= %d,height=%d\"\
-                                !\
-                                kmssink\
-                                device=%s \
-                                render-rectangle=<%d,%d,%d,%d>\
-                                \" \
-                                --volume %.1f\
-                                -s %d\
-                                %s\
-                                &",
-             disp_width, disp_height, LCD_path, disp_x, disp_y, disp_width, disp_height, volume, Start_S,
-             Video_Path[Video_Flag]);
-    //3、执行指令   
-    system(Video_Buf);
+    // 1. 先清理可能残留的进程
+    Terminate_Video_Mode();
 
+    // 2. 拼接指令
+    // 注意：render-rectangle=<%d,%d,%d,%d> 对应 <x, y, w, h>
+    // 我们强制指定 kmssink 渲染到我们在 LVGL 里预留的那个“窗口”区域
+    char cmd_buf[1024];
+
+    snprintf(cmd_buf, sizeof(cmd_buf),
+             "gst-play-1.0 --videosink "
+             "\"force-aspect-ratio=false ! "
+             "video/x-raw,width=%d,height=%d ! "
+             "kmssink device=%s render-rectangle=<%d,%d,%d,%d>\" "
+             "--volume %.1f %s &",
+             disp_w, disp_h,                 // 缩放分辨率
+             LCD_path,                       // DRM设备
+             disp_x, disp_y, disp_w, disp_h, // 渲染矩形区域
+             volume,                         // 音量
+             Video_Path[Video_Flag]          // 文件名
+    );
+
+    printf("Executing: %s\n", cmd_buf); // 调试打印
+    system(cmd_buf);
 }
-
 
 void Terminate_Video_Mode(void)
 {
-    //使用进程函数执行杀死播放器进程指令
-    system("killall -9 gst-play-1.0");
-}
-
-void Perv_Video_Mode(char *LCD_path, 
-                     int disp_width, 
-                     int disp_height, 
-                     int disp_x, 
-                     int disp_y)
-{
-    //1、申请播放指令缓冲区
-    char Perv_Video_Buf[1024];
-    //2、却换播放视频范围及其视频
-    //2.1、切换上一首（-1）
-    Video_Flag -= 1; // video_Falg = Video_Flag - 1;
-    // 2.2、控制播放范围
-    if(Video_Flag < 0) {
-        Video_Flag = VIDEO_PATH_NUM - 1;
-    }
-
-    //3、播放指令与视频继续拼接
-    snprintf(Perv_Video_Buf, sizeof(Perv_Video_Buf), "gst-play-1.0\
-                                 --videosink\
-                                \"force-aspect-ratio=false\
-                                ! \
-                                \"video/x-raw\
-                                ,width= %d,height=%d\"\
-                                !\
-                                kmssink\
-                                device=%s \
-                                render-rectangle=<%d,%d,%d,%d>\
-                                \" \
-                                %s\
-                                &",
-             disp_width, disp_height, LCD_path, disp_x, disp_y, disp_width, disp_height, Video_Path[Video_Flag]);
-    //4、执行播放指令
-    system(Perv_Video_Buf);
+    // 强杀进程，加 2>/dev/null 屏蔽报错信息
+    system("killall -9 gst-play-1.0 2>/dev/null");
 }
 
 void Stop_Video_Mode(void)
 {
-    //暂停
-    system("killall -STOP gst-play-1.0");
+    system("killall -STOP gst-play-1.0 2>/dev/null");
 }
 
 void Continue_Video_Mode(void)
 {
-    system("killall -CONT gst-play-1.0");
+    system("killall -CONT gst-play-1.0 2>/dev/null");
 }
 
-void Next_Video_Mode(char *LCD_path, 
-                     int disp_width, 
-                     int disp_height, 
-                     int disp_x, 
-                     int disp_y)
+// 上一个
+void Prev_Video_Mode(char * LCD_path, int w, int h, int x, int y)
 {
-    //1、申请播放指令缓冲区
-    char Next_Video_Buf[1024];
-    //2、却换播放视频范围及其视频
-    //2.1、切换上一首（+1）
-    Video_Flag += 1; // video_Falg = Video_Flag + 1;
-    // 2.2、控制播放范围
-    if(Video_Flag > VIDEO_PATH_NUM - 1) {
-        Video_Flag = 0;
-    }
+    Video_Flag--;
+    if(Video_Flag < 0) Video_Flag = VIDEO_COUNT - 1;
+    Play_Video_Mode(LCD_path, w, h, x, y, 1.0);
+}
 
-    //3、播放指令与视频继续拼接
-    snprintf(Next_Video_Buf, sizeof(Next_Video_Buf), "gst-play-1.0\
-                                 --videosink\
-                                \"force-aspect-ratio=false\
-                                ! \
-                                \"video/x-raw\
-                                ,width= %d,height=%d\"\
-                                !\
-                                kmssink\
-                                device=%s \
-                                render-rectangle=<%d,%d,%d,%d>\
-                                \" \
-                                %s\
-                                &",
-             disp_width, disp_height, LCD_path, disp_x, disp_y, disp_width, disp_height, Video_Path[Video_Flag]);
-    //4、执行播放指令
-    system(Next_Video_Buf);
+// 下一个
+void Next_Video_Mode(char * LCD_path, int w, int h, int x, int y)
+{
+    Video_Flag++;
+    if(Video_Flag > VIDEO_COUNT - 1) Video_Flag = 0;
+    Play_Video_Mode(LCD_path, w, h, x, y, 1.0);
 }

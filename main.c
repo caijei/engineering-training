@@ -15,6 +15,7 @@
 #include "mode/LVGL_Music_Gui.h"
 #include "Video/User_Lvgl_Video_Mode_Gui.h"
 #include "Video/User_Video_Mode.h"
+#include "mode/User_Lvgl_Dashboard.h"
 
 #define DISP_BUF_SIZE (1024 * 600)
 
@@ -67,7 +68,8 @@ int main(void)
     static lv_style_t font_style;
     Font_Init("./simfang.ttf", 26, &font_style); // 路径根据实际情况修改
     // 3. 调用GUI创建函数，并传入字体样式
-    Video_Mode_Gui(&font_style);
+    //Video_Mode_Gui(&font_style);
+    Create_Dashboard_Gui(&font_style);
     // Music_Mode_Gui(&font_style);
     // PNG_Mode();
     // Car_Dashboard_Gui();

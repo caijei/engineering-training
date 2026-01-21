@@ -7,6 +7,10 @@
 *.obj
 *.elf
 
+#防止上传大文件
+*.mp4
+*.avi
+
 # Linker output
 *.ilk
 *.map
